@@ -1,0 +1,11 @@
+To what extent can beer prices, with and without alcohol taxes, approximate official PPP compared to the Big Mac index?
+The Big Mac index estimates purchasing power parity (PPP) from the price of one burger. I will build a Beer Index the same way and test which comes closer.
+I will use the 2024 price of the most sold beer and its total tax share from the WHO API, the Big Mac index (July 2024) from The Economist's GitHub, and the 2024 PPP for household consumption from the World Bank API. I will merge these by country code, calculate the implied PPP from beer prices (with and without tax) and Big Mac prices, and measure how far each lies from the World Bank's PPP.
+The result will be an interactive Plotly map that switches between the Big Mac index, the beer index (with and without tax) and official PPP, with statistics on how close each index comes. New for me are Plotly maps, working with APIs and PPP. If time allows, I will use World Bank GDP per capita and a regression to test whether the indices are systematically off for rich or poor countries.
+
+WHO beer prices (API): https://ghoapi.azureedge.net/api/TAXBEV_PRICE
+or https://www.who.int/data/gho/data/indicators/indicator-details/GHO/tax--beverage-price
+WHO tax share on beer (API): https://ghoapi.azureedge.net/api/TAXBEV_TOTALTAXES
+The Economist Big Mac index (GitHub): https://github.com/TheEconomist/big-mac-data
+World Bank PPP for household consumption (API, 2024): https://api.worldbank.org/v2/country/all/indicator/PA.NUS.PRVT.PP?date=2024&format=json&per_page=400
+World Bank GDP per capita : https://data.worldbank.org/indicator/NY.GDP.PCAP.CD
