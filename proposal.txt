@@ -5,7 +5,13 @@ The result will be an interactive Plotly map that switches between the Big Mac i
 
 WHO beer prices (API): https://ghoapi.azureedge.net/api/TAXBEV_PRICE
 or https://www.who.int/data/gho/data/indicators/indicator-details/GHO/tax--beverage-price
+
 WHO tax share on beer (API): https://ghoapi.azureedge.net/api/TAXBEV_TOTALTAXES
+or https://www.who.int/data/gho/data/indicators/indicator-details/GHO/tax--total-taxes-on-beverages
+
 The Economist Big Mac index (GitHub): https://github.com/TheEconomist/big-mac-data
+
 World Bank PPP for household consumption (API, 2024): https://api.worldbank.org/v2/country/all/indicator/PA.NUS.PRVT.PP?date=2024&format=json&per_page=400
+or https://data.worldbank.org/indicator/PA.NUS.PRVT.PP?year=2024
+
 World Bank GDP per capita : https://data.worldbank.org/indicator/NY.GDP.PCAP.CD
