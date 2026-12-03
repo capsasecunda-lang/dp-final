@@ -3,3 +3,13 @@ Two ideas were concieved, a moldavite map and a beer price index. After some res
 
 Friday 27.11.2026
 The proposal was discussed.
+
+Monday 30.11.2026
+Started working on acquiring the data from the WHO API in JSON, my main reference material was https://ua-libraries-research-data-services.github.io/UALIB_ScholarlyAPI_Cookbook/python/world-bank.html . I also referenced the scaper code (simple_get) from the scaper in module 10. Looking thorugh the documentation of each library to understand how things work (such as 'get' from 'requests') helped clear things up, overall it took longer than expected, there is quite a lot of code to get the data I needed into the csvs.
+
+Tuesday 1.12.2026
+I continued working on the data_retrieval and started cleaning the data by keeping only the collumns I need. From who_beer_price_2024 I kept: country code, beer price in local currency, beer price as text with the currency, and a note on where or when the price was collected.
+- From who_beer_tax_2024 I kept: country code and total tax as a percentage of the beer price.
+- From worldbank_ppp_2024 I kept: country code, country name and PPP (local currency per international dollar).
+- From worldbank_gdp_2024 I kept: country code, country name and GDP per capita in US dollars.
+- From bigmac_2024 I kept: country code, country name, Big Mac price in local currency, the exchange rate (local currency per US dollar) and Big Mac price in US dollars.
