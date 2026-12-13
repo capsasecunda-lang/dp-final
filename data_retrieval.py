@@ -18,7 +18,7 @@ def get_who_data(indicator):
         sys.exit(1)
 
     # .json() turns the json into a dictionary
-    # 'value' is where all the data is stored as a list of disctionaries (that serve as rows)
+    # 'value' is where all the data is stored as a list of dictionaries (that serve as rows)
     return response.json()['value']
 
 
@@ -29,7 +29,7 @@ def get_beer_price(year):
 
     data = []
 
-    # if a row fufills all three criteria then the data is appended
+    # if a row fulfills all three criteria then the data is appended
     for row in rows:
         if row['Dim2'] != 'BEVERAGE_BEV_BEER':
             continue

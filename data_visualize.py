@@ -21,7 +21,7 @@ def make_layer(df, gap_column, hover_column, hover_label, visible):
         z=df[gap_column],
         # display text
         text=df['country'],
-        # extra column shoen in the hover box
+        # extra column shown in the hover box
         customdata=df[hover_column],
         # every layer gets the same colour range so the same colour means the same thing when you switch
         # -100 to 100 is symmetric so 0% is in the middle, countries outside the range get the darkest colour but hover shows the real number

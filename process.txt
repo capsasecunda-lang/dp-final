@@ -1,15 +1,82 @@
-Monday 23.11.2026
-Two ideas were concieved, a moldavite map and a beer price index. After some research I started liking the beer price index idea more. The proposal was written and I found some nice data sources, this is detailed more in the proposal.txt file.
+PROCESS BOOK - The Beer Index
 
-Friday 27.11.2026
-The proposal was discussed.
+* Date of entry: Monday 23.11.2026
+* What I've worked on: Two ideas were conceived, a moldavite map and a beer price index. After some research I chose the beer price index. I looked for data sources for beer prices, alcohol taxes, the Big Mac index and PPP, and wrote the proposal (see proposal.txt).
+* What problems I encountered: Finding a good source for beer prices. Numbeo has pub prices but does not allow scraping, so I chose the WHO data. I also did not understand PPP at first (for example why Japan has a PPP of 99).
+* What I learned: How PPP is calculated (the same basket of products priced in every country) and how the Big Mac index works (the price of one product gives an implied exchange rate).
+* Which resources did I use:
+  - https://www.who.int/data/gho/data/themes/topics/topic-details/GHO/taxes-on-alcoholic-beverages
+  - https://github.com/TheEconomist/big-mac-data
+  - https://data.worldbank.org/indicator/PA.NUS.PRVT.PP
+  - https://www.worldbank.org/en/programs/icp/brief/ICP2021_Introduction
 
-Monday 30.11.2026
-Started working on acquiring the data from the WHO API in JSON, my main reference material was https://ua-libraries-research-data-services.github.io/UALIB_ScholarlyAPI_Cookbook/python/world-bank.html . I also referenced the scaper code (simple_get) from the scaper in module 10. Looking thorugh the documentation of each library to understand how things work (such as 'get' from 'requests') helped clear things up, overall it took longer than expected, there is quite a lot of code to get the data I needed into the csvs.
+* Date of entry: Friday 27.11.2026
+* What I've worked on: The proposal was discussed. Before that I checked what is in each dataset and how many countries overlap.
+* What problems I encountered: My data links were API links, which are not human readable, and the WHO tax page did not load. The WHO has no beer price for the US, and the Big Mac data has one price for the whole euro area.
+* What I learned: Only 37 countries are in both the WHO beer data and the Big Mac data, which is enough for a comparison.
+* Which resources did I use:
+  - https://www.who.int/data/gho/data/indicators/indicator-details/GHO/tax--beverage-price
+  - https://data.worldbank.org/indicator/PA.NUS.PRVT.PP?year=2024
 
-Tuesday 1.12.2026
-I continued working on the data_retrieval and started cleaning the data by keeping only the collumns I need. From who_beer_price_2024 I kept: country code, beer price in local currency, beer price as text with the currency, and a note on where or when the price was collected.
-- From who_beer_tax_2024 I kept: country code and total tax as a percentage of the beer price.
-- From worldbank_ppp_2024 I kept: country code, country name and PPP (local currency per international dollar).
-- From worldbank_gdp_2024 I kept: country code, country name and GDP per capita in US dollars.
-- From bigmac_2024 I kept: country code, country name, Big Mac price in local currency, the exchange rate (local currency per US dollar) and Big Mac price in US dollars.
+* Date of entry: Monday 30.11.2026
+* What I've worked on: Started getting the data from the WHO API in JSON, using the scraper code (simple_get) from module 10 as a reference.
+* What problems I encountered: It took longer than expected, there is a lot of code needed to get the data into csv files. The JSON from the WHO and the World Bank have a different structure, which gave me KeyErrors until I printed the data and saw what it looked like.
+* What I learned: How to use get from requests for an API instead of a web page, and that .json() turns the answer into dictionaries and lists. Reading the documentation of each library helped clear things up.
+* Which resources did I use:
+  - https://ua-libraries-research-data-services.github.io/UALIB_ScholarlyAPI_Cookbook/python/world-bank.html
+  - https://requests.readthedocs.io/en/latest/user/quickstart/
+  - https://www.who.int/data/gho/info/gho-odata-api
+
+* Date of entry: Tuesday 1.12.2026
+* What I've worked on: Continued working on data_retrieval.py and rewrote it with functions. I only kept the columns I need:
+  - who_beer_price_2024: country code, beer price in local currency, price as text with the currency, and a note on where or when it was collected.
+  - who_beer_tax_2024: country code and total tax as a percentage of the beer price.
+  - worldbank_ppp_2024: country code, country name and PPP (local currency per international dollar).
+  - worldbank_gdp_2024: country code, country name and GDP per capita in US dollars.
+  - bigmac_2024: country code, country name, Big Mac price in local currency, the exchange rate and Big Mac price in US dollars.
+* What problems I encountered: Classic debugging: running the script with the wrong command (python vs python3, and typing the file name with a space), and wrong indentation inside the loops, etc. The WHO price data has 15 rows per country, so I had to filter out the right one. The World Bank data has groups like "World" mixed in, and some countries have no value for 2024.
+* What I learned: ISO3 country codes (like NLD), which all sources use, so the files can be merged on them.
+* Which resources did I use:
+  - https://datahelpdesk.worldbank.org/knowledgebase/articles/898581
+
+* Date of entry: Wednesday 2.12.2026
+* What I've worked on: Completed data_processing.py. It merges all data into one table, removes the tax from the beer price and calculates the gap to the official PPP for beer, beer without tax and the Big Mac.
+* What problems I encountered: There is no US beer price, so I compared every country to the median country instead of to the US. Merging gave duplicate columns (country_x and country_y). Typos in column names gave KeyErrors, and checking 'in' on a pandas column did not work because it checks the index, so I used tolist().
+* What I learned: How pd.merge works (inner and left) and validate='one_to_one' to catch duplicates (had to refresh this). How the WHO measures beer prices (most sold brand, 330 ml, shops in the capital).
+* Which resources did I use:
+  - https://pandas.pydata.org/docs/reference/api/pandas.merge.html
+  - notebook-3-quality-combining from the course
+
+* Date of entry: Thursday/Friday 3/4.12.2026
+* What I've worked on: Created data_visualize.py, which turns the processed data into a choropleth (an interactive world map) with a dropdown to switch between the three indexes. On Friday the proof of concept was discussed. The feedback was good, but it was recommended to add another extension with regressions, possibly in a Jupyter notebook, so that is what I did next.
+* What problems I encountered: The plotly documentation was quite clear, but it is very long and it was tedious to find everything I needed, since there are very many parameters. Plotly was not installed in my environment at first. Debugging: missing closing brackets in the long go.Choropleth and update_layout calls, wrong indentation, and style warnings in my editor that I fixed by writing dictionaries with {} instead of dict().
+* What I learned: The difference between plotly express and graph_objects, how a dropdown switches between layers, and how to change the hover box and save the map as html. Plotly also assists the user, for example, it recognises ISO3 codes for country location and doesnt require any adaptation.
+* Which resources did I use:
+  - https://plotly.com/python/choropleth-maps/
+  - https://plotly.com/python/reference/choropleth/
+  - https://plotly.com/python/hover-text-and-formatting/
+  - https://plotly.com/python/dropdowns/
+  - https://plotly.com/python/creating-and-updating-figures/
+  - https://plotly.com/python/map-configuration/
+
+* Date of entry: Monday 7.12.2026
+* What I've worked on: Started the Jupyter notebook (analysis.ipynb) for the regression extension. I asked my classmates Matyas, Marat and Egor which libraries they used for regressions. Those did not fit my project as well (they did machine learning algorithms which is beyond the scope of my project), and Marat recommended scipy.
+* What problems I encountered: scipy was not installed in my uv environment. Running uv pip install in a new terminal gave an error until I activated the environment first, and the notebook only saw the package after restarting the kernel.
+* What I learned: Differences between the extensive amount of python libraries used for regressions and which fits my usecase the best. Also how to set up a Jupyter notebook (refresh).
+* Which resources did I use:
+  - Asked classmates Matyas, Marat and Egor
+
+* Date of entry: Thursday 10.12.2026
+* What I've worked on: Continued working on the notebook: a table and bar chart with the average gap per index, a regression of each index's implied PPP against the official PPP, and the map.
+* What problems I encountered: The data was too large to plot and fit properly (PPPs go from below 1 to tens of thousands), so I used the log10 values. After renaming my map script the import did not work anymore. The R squared was very high for all three indexes because the PPPs are in different currencies, so I mostly looked at the slope and the gaps.
+* What I learned: I already knew linear regression, R squared and p values from my econometrics course, so here I learned how to use scipy (linregress) to run the regressions and plot them with matplotlib.
+* Which resources did I use:
+  - https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.linregress.html
+  - https://numpy.org/doc/stable/reference/generated/numpy.log10.html
+  - Asked classmates Matyas, Marat and Egor
+
+* Date of entry: Saturday/Sunday 12/13.12.2026
+* What I've worked on: Finished the project description, filled in the comments and text cells in the notebook and finalized everything. I simplified the notebook to keep the focus on the main question.
+* What problems I encountered: Writing the conclusions. The Big Mac comes much closer to the official PPP (average gap 25.7%) than beer (59.1%). Removing the tax helps (50.2%), but beer is still much further off.
+* What I learned: Nothing new, this was mostly fixing and finishing.
+* Which resources did I use: None.

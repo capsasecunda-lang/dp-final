@@ -2,7 +2,7 @@ import pandas as pd
 
 
 # loads the 5 csv files that data_retrieval.py made and returns them as dataframes
-# gdp is only needed for the extension but we load it here so everything is in 1 place
+# gdp was downloaded for an extension that we did not end up doing
 def load_data():
     beer_price = pd.read_csv('data/who_beer_price_2024.csv')
     beer_tax = pd.read_csv('data/who_beer_tax_2024.csv')
@@ -88,7 +88,7 @@ def main():
 
     beer = merge_data(beer_price, beer_tax, ppp, bigmac)
     # print(f"beer table: {len(beer)} countries")
-    # when we look at what was dropped only non-countries were dropped
+    # the 11 countries that were dropped have no world bank ppp for 2024, like ARG, VEN and MMR
     # print_dropped(beer_price, beer)
 
     # notna() is True where there is a big mac price, sum() counts the Trues

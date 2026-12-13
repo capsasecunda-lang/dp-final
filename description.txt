@@ -1,0 +1,33 @@
+PROJECT DESCRIPTION - The Beer Index
+
+What the project is about:
+The Big Mac index from The Economist uses the price of one product, a Big Mac, in different countries to estimate purchasing power parity (PPP): how much a currency can buy at home compared to other countries. In this project I made a similar index with beer, and tested how well it approximates the official PPP from the World Bank compared to the Big Mac. Alcohol is taxed very differently between countries, so I also made a version of the beer index with the alcohol tax taken out of the price.
+
+For every country and every index (beer, beer without tax and the Big Mac) I calculated a gap: how far the index is from the official PPP, compared to the typical (median) country. The results are shown in an interactive world map where you can switch between the three indexes, and in a Jupyter notebook that compares the size of the gaps and runs a regression of each index against the official PPP.
+
+The code is split into four files:
+- data_retrieval.py: downloads the data and saves it as csv files
+- data_processing.py: merges the data, removes the tax and calculates the gaps
+- data_visualize.py: makes the interactive map
+- analysis.ipynb: the comparison, the regressions, the map and the conclusion
+
+For more detail, see the comments in the code and the process book.
+
+Research question
+To what extent can beer prices, with and without alcohol taxes, approximate official PPP compared to the Big Mac index?
+
+Data
+- WHO Global Health Observatory (API, JSON): the 2024 price of the most sold beer (330 ml, bought in shops in the capital city) in local currency, and the total tax on beer as a percentage of that price.
+  https://www.who.int/data/gho/data/indicators/indicator-details/GHO/tax--beverage-price
+- World Bank (API, JSON): the 2024 PPP conversion factor for household consumption (local currency per international dollar). GDP per capita was also downloaded for a possible extension.
+  https://data.worldbank.org/indicator/PA.NUS.PRVT.PP
+- The Economist Big Mac index (CSV on GitHub): the July 2024 release, with the price of a Big Mac in local currency.
+  https://github.com/TheEconomist/big-mac-data
+
+The sources are merged on the ISO3 country code. 134 countries have a beer price, tax and PPP. 37 of those also have a Big Mac price, and the comparison between beer and the Big Mac is done on those 37 countries. The WHO has no beer price for the US, so every country is compared to the median country instead of to the US. The Big Mac data only has one price for the whole euro area, so the euro countries are not part of the comparison with the Big Mac.
+
+How to run
+1. Install the libraries: pip install requests pandas plotly scipy matplotlib jupyterlab
+2. Run python data_retrieval.py (downloads the data into the data folder)
+3. Run python data_processing.py (makes data/beer_processed.csv)
+4. Open analysis.ipynb in Jupyter and run all cells (this also makes the map, map.html)
